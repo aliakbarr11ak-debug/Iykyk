@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IYKYK ALI - Premium SMM Panel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #060919;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 14px 96px;
+      line-height: 1.45;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #38bdf8;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .panel-card {
+      width: 100%;
+      max-width: 440px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-row-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+
+    .hint-text {
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #060919;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    select.input-ctrl {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .input-ctrl::placeholder {
+      color: #64748b;
+    }
+
+    .input-ctrl:focus {
+      border-color: #38bdf8;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .qty-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .total-box {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .total-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #86efac;
+      font-weight: 600;
+    }
+
+    .total-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #22c55e;
+      line-height: 1.2;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #060919;
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .input-meta {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .clear-link-btn {
+      background: none;
+      border: none;
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 0;
+    }
+
+    .desc-box {
+      background: #060919;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .desc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .price-pill {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #22c55e;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .desc-list {
+      list-style: none;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .desc-list li::before {
+      content: "• ";
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      color: #ffffff;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+    }
+
+    .btn-ig {
+      background: linear-gradient(90deg, #d97706, #db2777, #7c3aed);
+    }
+
+    .status-note {
+      min-height: 16px;
+      font-size: 0.76rem;
+      color: #38bdf8;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .wa-float {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #25D366;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 2px solid #060919;
+      z-index: 30;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 410px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px 16px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .modal-hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .modal-x {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .modal-preview {
+      width: 100%;
+      min-height: 145px;
+      background: #060919;
+      color: #f8fafc;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .upi-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .upi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .upi-pay-amt {
+      color: #22c55e;
+      font-size: 0.84rem;
+      text-transform: none;
+    }
+
+    .upi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #060919;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .upi-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f8fafc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .upi-copy-btn {
+      background: #38bdf8;
+      color: #060919;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .upi-note {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .modal-copy {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+
+    .modal-go {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .modal-go.ig {
+      background: linear-gradient(90deg, #d97706, #db2777, #7c3aed);
+    }
+
+    .modal-close {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1 id="brandTitle">IYKYK ALI</h1>
+    <p id="brandSub">Premium SMM Panel</p>
+  </header>
+
+  <main class="panel-card">
+    <div class="field-group">
+      <label for="categorySelect">Category</label>
+      <select id="categorySelect" class="input-ctrl"></select>
+    </div>
+
+    <div class="field-group">
+      <label for="searchInput">Search Service</label>
+      <input
+        id="searchInput"
+        class="input-ctrl"
+        type="search"
+        placeholder="Search views, repost, shares, saves..."
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="serviceSelect">Service</label>
+      <select id="serviceSelect" class="input-ctrl"></select>
+    </div>
+
+    <div class="field-group">
+      <div class="field-row-header">
+        <label for="qtyInput">Quantity &amp; Estimated Total</label>
+        <span class="hint-text">Min: 100</span>
+      </div>
+      <div class="qty-row">
+        <input
+          id="qtyInput"
+          class="input-ctrl"
+          type="number"
+          min="100"
+          step="100"
+          value="1000"
+          placeholder="e.g. 1500"
+        />
+        <div class="total-box">
+          <span class="total-label">Total</span>
+          <span class="total-value" id="totalPrice">₹19</span>
+        </div>
+      </div>
+      <div class="preset-grid" id="qtyPresets">
+        <button type="button" class="preset-btn" data-qty="1000">1k</button>
+        <button type="button" class="preset-btn" data-qty="2000">2k</button>
+        <button type="button" class="preset-btn" data-qty="5000">5k</button>
+        <button type="button" class="preset-btn" data-qty="10000">10k</button>
+        <button type="button" class="preset-btn" data-qty="25000">25k</button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-row-header">
+        <label for="targetInput">Link or Username</label>
+        <span class="hint-text">Saved locally</span>
+      </div>
+      <input
+        id="targetInput"
+        class="input-ctrl"
+        type="text"
+        placeholder="https://... or @username"
+      />
+      <div class="input-meta">
+        <button type="button" class="clear-link-btn" id="clearTargetBtn">Clear saved link</button>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Service Description</label>
+      <div class="desc-box">
+        <div class="desc-top">
+          <div class="badge-group">
+            <div class="cat-badge" id="categoryBadge">IG</div>
+            <span class="price-pill" id="servicePrice">₹19 / 1k</span>
+          </div>
+          <button type="button" class="copy-btn" id="copyOrderBtn">Copy Order</button>
+        </div>
+        <ul class="desc-list" id="serviceDesc"></ul>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="action-btn btn-wa" id="waOrderBtn">ORDER VIA WA</button>
+      <button type="button" class="action-btn btn-ig" id="igOrderBtn">ORDER VIA IG</button>
+    </div>
+
+    <p class="status-note" id="statusNote" role="status" aria-live="polite"></p>
+  </main>
+
+  <a
+    class="wa-float"
+    id="waFloatBtn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.21-4.97-4.4-.15-.2-1.19-1.58-1.19-3.02 0-1.44.75-2.15 1.02-2.44.27-.29.59-.37.78-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.59.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/>
+    </svg>
+  </a>
+
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Order Summary Ready</div>
+          <p class="modal-hint" id="modalHint">
+            Review your order details below, then open WhatsApp to send.
+          </p>
+        </div>
+        <button type="button" class="modal-x" id="modalCloseX" aria-label="Close modal">&times;</button>
+      </div>
+
+      <textarea class="modal-preview" id="modalPreview" readonly></textarea>
+
+      <div class="upi-box">
+        <div class="upi-top">
+          <span>UPI Payment Info</span>
+          <span class="upi-pay-amt">Pay: <strong id="modalTotalPay">₹19</strong></span>
+        </div>
+        <div class="upi-row">
+          <span class="upi-id" id="upiIdDisplay">aaliakbar@fam</span>
+          <button type="button" class="upi-copy-btn" id="copyUpiBtn">Copy UPI</button>
+        </div>
+        <p class="upi-note">Send the payment screenshot along with your order message.</p>
+      </div>
+
+      <div class="modal-actions">
+        <div class="modal-row">
+          <button type="button" class="modal-btn modal-copy" id="modalCopyBtn">Copy Again</button>
+          <a class="modal-btn modal-go" id="modalGoBtn" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+        </div>
+        <button type="button" class="modal-btn modal-close" id="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      brandName: "IYKYK ALI",
+      subtitle: "Premium SMM Panel",
+      whatsappNumber: "918899462178",
+      instagramUsername: "aaliakbarr.r",
+      upiId: "aaliakbar@fam",
+      catalog: {
+        "Instagram Services": [
+          {
+            name: "001. - Instagram Reel Views ~ ₹19",
+            ratePerK: 19,
+            unitLabel: "₹19 / 1k",
+            description: [
+              "Link: Instagram Reel Link",
+              "Start: 1-15 Min",
+              "1k views in just ₹19",
+              "Speed: Fast",
+              "Drop: Non Drop"
+            ]
+          },
+          {
+            name: "002. - Instagram Repost ~ ₹149",
+            ratePerK: 149,
+            unitLabel: "₹149 / 1k",
+            description: [
+              "Link: Instagram Post / Reel Link",
+              "Start: 15-60 Min",
+              "1k reposts in just ₹149",
+              "Speed: Fast",
+              "Drop: Non Drop"
+            ]
+          },
+          {
+            name: "003. - Instagram Views Only Photos ~ ₹29",
+            ratePerK: 29,
+            unitLabel: "₹29 / 1k",
+            description: [
+              "Link: Instagram Photo Post Link",
+              "Start: 5-15 Min",
+              "1k views in just ₹29",
+              "Speed: Fast",
+              "Drop: Non Drop"
+            ]
+          },
+          {
+            name: "004. - Instagram Shares ~ ₹49",
+            ratePerK: 49,
+            unitLabel: "₹49 / 1k",
+            description: [
+              "Link: Instagram Reel / Post Link",
+              "Start: 5-30 Min",
+              "1k shares in just ₹49",
+              "Speed: Fast",
+              "Drop: Non Drop"
+            ]
+          },
+          {
+            name: "005. - Instagram Random Comments ~ ₹149",
+            ratePerK: 149,
+            unitLabel: "₹149 / 1k",
+            description: [
+              "Link: Instagram Post / Reel Link",
+              "Start: 1 Hour",
+              "1k random comments in just ₹149",
+              "Speed: Stable",
+              "Drop: Non Drop"
+            ]
+          },
+          {
+            name: "006. - Instagram Saves ~ ₹29",
+            ratePerK: 29,
+            unitLabel: "₹29 / 1k",
+            description: [
+              "Link: Instagram Post / Reel Link",
+              "Start: 6-24 Hours",
+              "1k saves in just ₹29",
+              "Speed: Stable",
+              "Drop: Non Drop"
+            ]
+          }
+        ]
+      }
+    };
+
+    const STORAGE_KEYS = {
+      target: "iykyk_target_v3",
+      category: "iykyk_category_v3",
+      qty: "iykyk_qty_v3"
+    };
+
+    const BADGE_META = {
+      "Instagram Services": { label: "IG", bg: "linear-gradient(135deg, #f58529, #dd2a7b, #8134af)" }
+    };
+
+    const brandTitle = document.getElementById("brandTitle");
+    const brandSub = document.getElementById("brandSub");
+    const categorySelect = document.getElementById("categorySelect");
+    const searchInput = document.getElementById("searchInput");
+    const serviceSelect = document.getElementById("serviceSelect");
+    const qtyInput = document.getElementById("qtyInput");
+    const presetBtns = document.querySelectorAll(".preset-btn");
+    const totalPriceEl = document.getElementById("totalPrice");
+    const targetInput = document.getElementById("targetInput");
+    const clearTargetBtn = document.getElementById("clearTargetBtn");
+    const categoryBadge = document.getElementById("categoryBadge");
+    const servicePrice = document.getElementById("servicePrice");
+    const serviceDesc = document.getElementById("serviceDesc");
+    const copyOrderBtn = document.getElementById("copyOrderBtn");
+    const waOrderBtn = document.getElementById("waOrderBtn");
+    const igOrderBtn = document.getElementById("igOrderBtn");
+    const waFloatBtn = document.getElementById("waFloatBtn");
+    const statusNote = document.getElementById("statusNote");
+
+    const orderModal = document.getElementById("orderModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalHint = document.getElementById("modalHint");
+    const modalPreview = document.getElementById("modalPreview");
+    const modalTotalPay = document.getElementById("modalTotalPay");
+    const upiIdDisplay = document.getElementById("upiIdDisplay");
+    const copyUpiBtn = document.getElementById("copyUpiBtn");
+    const modalCopyBtn = document.getElementById("modalCopyBtn");
+    const modalGoBtn = document.getElementById("modalGoBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalCloseX = document.getElementById("modalCloseX");
+
+    let currentMessage = "";
+    let currentTotalFormatted = "₹0";
+    let filteredServices = [];
+    let statusTimer = null;
+
+    brandTitle.textContent = CONFIG.brandName;
+    brandSub.textContent = CONFIG.subtitle;
+    upiIdDisplay.textContent = CONFIG.upiId;
+    waFloatBtn.href = `https://wa.me/${CONFIG.whatsappNumber}`;
+
+    function setStatus(text) {
+      statusNote.textContent = text;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        statusNote.textContent = "";
+      }, 2800);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function updatePresetHighlight(qty) {
+      for (let i = 0; i < presetBtns.length; i++) {
+        const btn = presetBtns[i];
+        btn.classList.toggle("active", Number(btn.dataset.qty) === qty);
+      }
+    }
+
+    function formatRupee(amount) {
+      const isWhole = amount % 1 === 0;
+      return "₹" + Number(amount).toLocaleString("en-IN", {
+        minimumFractionDigits: isWhole ? 0 : 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function populateCategories() {
+      const categories = Object.keys(CONFIG.catalog);
+      categorySelect.innerHTML = "";
+
+      categories.forEach((cat) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        categorySelect.appendChild(opt);
+      });
+
+      try {
+        const savedCat = localStorage.getItem(STORAGE_KEYS.category);
+        if (savedCat && categories.includes(savedCat)) {
+          categorySelect.value = savedCat;
+        } else {
+          categorySelect.value = categories[0] || "Instagram Services";
+          localStorage.setItem(STORAGE_KEYS.category, categorySelect.value);
+        }
+        const savedQty = localStorage.getItem(STORAGE_KEYS.qty);
+        if (savedQty && Number(savedQty) >= 100) {
+          qtyInput.value = savedQty;
+        }
+        targetInput.value = localStorage.getItem(STORAGE_KEYS.target) || "";
+      } catch {}
+
+      populateServices();
+    }
+
+    function populateServices() {
+      const cat = categorySelect.value;
+      const query = searchInput.value.trim().toLowerCase();
+      const list = CONFIG.catalog[cat] || [];
+
+      const badge = BADGE_META[cat] || { label: "IG", bg: "linear-gradient(135deg, #f58529, #dd2a7b, #8134af)" };
+      categoryBadge.textContent = badge.label;
+      categoryBadge.style.background = badge.bg;
+
+      filteredServices = list.filter((item) =>
+        !query || item.name.toLowerCase().includes(query)
+      );
+
+      serviceSelect.innerHTML = "";
+
+      if (!filteredServices.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "No matching services";
+        serviceSelect.appendChild(opt);
+        servicePrice.textContent = "₹0";
+        totalPriceEl.textContent = "₹0";
+        serviceDesc.innerHTML = "<li>Try another search keyword.</li>";
+        currentMessage = "";
+        currentTotalFormatted = "₹0";
+        return;
+      }
+
+      filteredServices.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = item.name;
+        serviceSelect.appendChild(opt);
+      });
+
+      renderService();
+    }
+
+    function renderService() {
+      const cat = categorySelect.value;
+      const idx = Number(serviceSelect.value);
+      const item = filteredServices[idx];
+      if (!item) return;
+
+      const parsedQty = parseInt(qtyInput.value, 10);
+      const qty = isNaN(parsedQty) || parsedQty < 1 ? 1000 : parsedQty;
+      const total = (item.ratePerK * qty) / 1000;
+      currentTotalFormatted = formatRupee(total);
+
+      updatePresetHighlight(qty);
+      servicePrice.textContent = item.unitLabel || `₹${item.ratePerK} / 1k`;
+      totalPriceEl.textContent = currentTotalFormatted;
+
+      serviceDesc.innerHTML = "";
+      item.description.forEach((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        serviceDesc.appendChild(li);
+      });
+
+      const target = targetInput.value.trim();
+      currentMessage =
+        `Hello ${CONFIG.brandName}! I want to place an order:\n\n` +
+        `Category: ${cat}\n` +
+        `Service: ${item.name}\n` +
+        `Quantity: ${qty.toLocaleString("en-IN")}\n` +
+        `Estimated Total: ${currentTotalFormatted}\n` +
+        `Link / Username: ${target || "(please specify)"}\n` +
+        `UPI ID: ${CONFIG.upiId}`;
+
+      waFloatBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(currentMessage)}`;
+    }
+
+    function openOrderModal(platform) {
+      if (!currentMessage) {
+        setStatus("Please select a valid service first.");
+        return;
+      }
+      const copied = copyText(currentMessage);
+      modalPreview.value = currentMessage;
+      modalTotalPay.textContent = currentTotalFormatted;
+
+      if (platform === "wa") {
+        modalTitle.textContent = `Order via WhatsApp (+${CONFIG.whatsappNumber})`;
+        modalHint.textContent = "Message is pre-filled in WhatsApp and copied to clipboard.";
+        modalGoBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(currentMessage)}`;
+        modalGoBtn.textContent = "Open WhatsApp";
+        modalGoBtn.className = "modal-btn modal-go";
+      } else {
+        modalTitle.textContent = `Order via Instagram (@${CONFIG.instagramUsername})`;
+        modalHint.textContent = copied
+          ? "Message copied! Open Instagram and paste it in DM."
+          : "Copy the message below, then open Instagram and paste it in DM.";
+        modalGoBtn.href = `https://instagram.com/${CONFIG.instagramUsername}`;
+        modalGoBtn.textContent = "Open Instagram";
+        modalGoBtn.className = "modal-btn modal-go ig";
+      }
+
+      orderModal.classList.add("open");
+      setStatus(copied ? "Order details copied to clipboard." : "Review order in modal.");
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.remove("open");
+    }
+
+    copyOrderBtn.addEventListener("click", () => {
+      if (!currentMessage) return;
+      const ok = copyText(currentMessage);
+      setStatus(ok ? "Order details copied to clipboard." : "Could not copy automatically.");
+    });
+
+    waOrderBtn.addEventListener("click", () => openOrderModal("wa"));
+    igOrderBtn.addEventListener("click", () => openOrderModal("ig"));
+
+    copyUpiBtn.addEventListener("click", () => {
+      const ok = copyText(CONFIG.upiId);
+      copyUpiBtn.textContent = ok ? "Copied!" : "Failed";
+      setTimeout(() => {
+        copyUpiBtn.textContent = "Copy UPI";
+      }, 1500);
+    });
+
+    modalCopyBtn.addEventListener("click", () => {
+      const ok = copyText(modalPreview.value);
+      modalCopyBtn.textContent = ok ? "Copied!" : "Select & Copy";
+      setTimeout(() => {
+        modalCopyBtn.textContent = "Copy Again";
+      }, 1500);
+    });
+
+    modalCloseBtn.addEventListener("click", closeOrderModal);
+    modalCloseX.addEventListener("click", closeOrderModal);
+    orderModal.addEventListener("click", (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && orderModal.classList.contains("open")) {
+        closeOrderModal();
+      }
+    });
+
+    categorySelect.addEventListener("change", () => {
+      try { localStorage.setItem(STORAGE_KEYS.category, categorySelect.value); } catch {}
+      searchInput.value = "";
+      populateServices();
+    });
+
+    searchInput.addEventListener("input", populateServices);
+    serviceSelect.addEventListener("change", renderService);
+
+    qtyInput.addEventListener("input", () => {
+      try { localStorage.setItem(STORAGE_KEYS.qty, qtyInput.value); } catch {}
+      renderService();
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        qtyInput.value = btn.dataset.qty;
+        try { localStorage.setItem(STORAGE_KEYS.qty, qtyInput.value); } catch {}
+        renderService();
+      });
+    });
+
+    targetInput.addEventListener("input", () => {
+      try { localStorage.setItem(STORAGE_KEYS.target, targetInput.value.trim()); } catch {}
+      renderService();
+    });
+
+    clearTargetBtn.addEventListener("click", () => {
+      targetInput.value = "";
+      try { localStorage.removeItem(STORAGE_KEYS.target); } catch {}
+      renderService();
+      setStatus("Saved link cleared.");
+    });
+
+    populateCategories();
+  </script>
+</body>
+</html>
